@@ -1,0 +1,10 @@
+{
+  "base": 32, "seed": 2026, "water_dim": 32, "rank": 4,
+  "manifest": "manifests/v2/manifest.csv", "updates": 6,
+  "crop_schedule": [[6, 64, 2]],
+  "effective_batch": 4, "lr": 0.0002, "min_lr": 0.000001,
+  "warmup": 2, "weight_decay": 0.0001, "betas": [0.9, 0.99],
+  "ema": 0.999, "grad_clip": 1.0, "precision": "bf16",
+  "eval_interval": 3, "save_interval": 3, "workers": 0, "log_interval": 1,
+  "eval_size": 256, "eval_batch": 2, "cf_weight": 1.0
+}
