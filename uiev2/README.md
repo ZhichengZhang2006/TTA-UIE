@@ -13,7 +13,7 @@ User subsequently selected a short complete-model trial: `configs/pr_uie_v2_pilo
 - `model.py`: GLCTF + CSE-DR, synthetic generator and loss primitives. Full model trains end to end. No old RMS trust-region or frozen-backbone restriction.
 - `data.py`: aligned paired crops, conservative cross-domain duplicate clustering, preservation of legacy sealed LSUI clusters, square-root domain/group sampling.
 - `train.py`: effective batch32, BF16, 5k warmup, cosine schedule, EMA0.999, full state resume, macro-domain validation checkpoint selection.
-- `queue.py`: Linux single-job queue with process lock, stop-on-error, persistent state; B �� L �� S �� validation-selected 40k fidelity fine-tune �� PSNR/SSIM evaluation and export. It never chooses a model using test scores. R5 omitted after user confirmed unreferenced EUVP only has test data.
+- `queue.py`: Linux single-job queue with process lock, stop-on-error, persistent state; B → L → S → validation-selected 40k fidelity fine-tune → PSNR/SSIM evaluation and export. It never chooses a model using test scores. R5 omitted after user confirmed unreferenced EUVP only has test data.
 - `evaluate.py`: fixed-resize paired PSNR/SSIM, optional LPIPS through installed `pyiqa`, or native-size file inference.
 - `export.py`: removes training heads, traces/freeze single-forward TorchScript, checks two input shapes.
 - `check_environment.py`, `preview.py`: resource and synthetic-data checks; synthetic checks are never reported as restoration results.
