@@ -1,0 +1,103 @@
+{
+  "manifest": {
+    "pairs": {
+      "LSUI/train": 2534,
+      "LSUI/test": 358,
+      "LSUI/val": 175,
+      "UFO-120/train": 759,
+      "EUVP-s/train": 1134,
+      "UFO-120/val": 35,
+      "EUVP-s/test": 34,
+      "UFO-120/test": 12,
+      "EUVP-s/val": 26,
+      "UIEB/train": 710,
+      "UIEB/val": 88,
+      "UIEB/test": 89,
+      "EUVP-d/train": 4406,
+      "EUVP-d/val": 540,
+      "EUVP-d/test": 540
+    },
+    "groups": {
+      "LSUI/train": 2293,
+      "LSUI/test": 318,
+      "LSUI/val": 155,
+      "UFO-120/train": 753,
+      "EUVP-s/train": 1120,
+      "UFO-120/val": 35,
+      "EUVP-s/test": 34,
+      "UFO-120/test": 12,
+      "EUVP-s/val": 26,
+      "UIEB/train": 702,
+      "UIEB/val": 88,
+      "UIEB/test": 89,
+      "EUVP-d/train": 4384,
+      "EUVP-d/val": 540,
+      "EUVP-d/test": 538
+    },
+    "excluded": 3084,
+    "duplicate_links": 6724,
+    "manifest_sha256": "70dcce529e5dc252dd37be6d955cb1787d52d16f8bf282769ef84d993d929b91",
+    "independence": "hash/near-duplicate audit; scene/crop review still required",
+    "evaluation_scope": "joint-domain heldout, not zero-shot; legacy LSUI utility reused"
+  },
+  "resume": {
+    "step": 6,
+    "max_errors": {
+      "model": 0.0,
+      "ema": 0.0
+    }
+  },
+  "resource_probe": [
+    {
+      "base": 32,
+      "crop": 256,
+      "micro": 4,
+      "micro_seconds": 1.5821406841278076,
+      "projected_update_seconds": 12.657125473022461,
+      "peak_vram": 7256738304
+    },
+    {
+      "base": 32,
+      "crop": 384,
+      "micro": 2,
+      "micro_seconds": 0.7470302581787109,
+      "projected_update_seconds": 11.952484130859375,
+      "peak_vram": 8168534016
+    },
+    {
+      "base": 32,
+      "crop": 512,
+      "micro": 1,
+      "micro_seconds": 1.0836102962493896,
+      "projected_update_seconds": 34.67552947998047,
+      "peak_vram": 7259355648
+    },
+    {
+      "base": 40,
+      "crop": 256,
+      "micro": 4,
+      "micro_seconds": 0.722036600112915,
+      "projected_update_seconds": 5.77629280090332,
+      "peak_vram": 9090912768
+    },
+    {
+      "base": 40,
+      "crop": 384,
+      "micro": 2,
+      "micro_seconds": 0.8504419326782227,
+      "projected_update_seconds": 13.607070922851562,
+      "peak_vram": 10241001984
+    },
+    {
+      "base": 40,
+      "crop": 512,
+      "micro": 1,
+      "micro_seconds": 0.7943079471588135,
+      "projected_update_seconds": 25.41785430908203,
+      "peak_vram": 9094051840
+    }
+  ],
+  "status": "Initial checks passed; full-budget R1 stopped by user choice; 300-update complete-model pilot finished, see separate pilot report",
+  "date": "2026-11-30",
+  "tests": "3 passed; CUDA exact deterministic resume passed"
+}
