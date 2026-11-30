@@ -97,7 +97,7 @@
       "peak_vram": 9094051840
     }
   ],
-  "status": "Full-budget R1 stopped by user choice; separate 300-update full-model pilot running, no final pilot result yet",
+  "status": "Initial checks passed; full-budget R1 stopped by user choice; 300-update complete-model pilot finished, see separate pilot report",
   "date": "2026-11-30",
   "tests": "3 passed; CUDA exact deterministic resume passed"
 }

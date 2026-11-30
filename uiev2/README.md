@@ -2,7 +2,9 @@
 
 End-to-end water-conditioned color transport, structure/noise-controlled detail reconstruction, and training-only counterfactual water-view consistency. Source design: [user proposal](../docs/PR_UIE_V2_user_plan_2026-11-29.md). Execution details and justified corrections: [execution record](../docs/PR_UIE_V2_execution.md).
 
-**Status (2026-11-30): implementation and initial checks passed; the300-update pilot is in progress. Original240k run stopped at the user's request. No completed240k model or final performance claim.**
+**Status (2026-11-30): the300-update complete-model pilot, paired tests, LPIPS-VGG, gallery and deployment export are complete. Original240k run stopped at the user's request. No completed240k model or SOTA claim.**
+
+Pilot five-domain macro PSNR/SSIM: selected EMA19.83094/0.809641; terminal raw-weight diagnostic20.91136/0.832817. Input18.42255/0.794733; legacy LSUI U-Net24.69945/0.880597. EMA macro LPIPS-VGG0.280754. This pilot does not outperform the legacy system, and their training data/budgets differ. Full report: [300-step pilot](../reports/PR_UIE_V2_pilot_2026-11-30.md). Parameters: training2,650,413; deployment2,595,687.
 
 User subsequently selected a short complete-model trial: `configs/pr_uie_v2_pilot.json`, B model with all three components,300 updates,effective batch8,warmup30,fixed256,EMA0.999. The old240k queue and its checkpoint are preserved and stopped. The short pilot is a separate experiment; no full-budget model is claimed. `uiev2.pilot` switches the known queue to this short trial; `uiev2.report` summarizes it after completion. Do not restart the full queue unless continuing the original long-budget plan is intended.
 

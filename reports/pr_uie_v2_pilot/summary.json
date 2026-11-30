@@ -1,0 +1,273 @@
+{
+  "run": {
+    "config": {
+      "base": 32,
+      "seed": 2026,
+      "water_dim": 32,
+      "rank": 4,
+      "manifest": "manifests/v2/manifest.csv",
+      "updates": 300,
+      "crop_schedule": [
+        [
+          300,
+          256,
+          4
+        ]
+      ],
+      "effective_batch": 8,
+      "lr": 0.0002,
+      "min_lr": 1e-06,
+      "warmup": 30,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "ema": 0.999,
+      "grad_clip": 1.0,
+      "precision": "bf16",
+      "eval_interval": 50,
+      "save_interval": 50,
+      "workers": 4,
+      "eval_size": 256,
+      "eval_batch": 4,
+      "cf_weight": 1.0
+    },
+    "manifest_sha256": "70dcce529e5dc252dd37be6d955cb1787d52d16f8bf282769ef84d993d929b91",
+    "parameters": 2650413,
+    "device": "NVIDIA A100-PCIE-40GB",
+    "torch": "2.1.0+cu118",
+    "pid": 85475,
+    "start_step": 0,
+    "eval_limit": null,
+    "metrics": "FP32 RGB clipped, fixed bilinear eval_size; val selects checkpoint"
+  },
+  "completed": {
+    "step": 300,
+    "planned": 300,
+    "best_val": 20.457611094552046,
+    "seconds": 1107.3897190093994
+  },
+  "test": {
+    "domains": {
+      "EUVP-d": {
+        "psnr": 17.36956776110621,
+        "ssim": 0.8502106887322886,
+        "n": 540,
+        "groups": 538
+      },
+      "EUVP-s": {
+        "psnr": 24.013596582650145,
+        "ssim": 0.8087555433020872,
+        "n": 34,
+        "groups": 34
+      },
+      "LSUI": {
+        "psnr": 17.51131735563768,
+        "ssim": 0.7950776075351171,
+        "n": 358,
+        "groups": 318
+      },
+      "UFO-120": {
+        "psnr": 22.422223440894815,
+        "ssim": 0.818253884712855,
+        "n": 12,
+        "groups": 12
+      },
+      "UIEB": {
+        "psnr": 17.8380079923837,
+        "ssim": 0.7759073651238774,
+        "n": 89,
+        "groups": 89
+      }
+    },
+    "macro_psnr": 19.83094262653451,
+    "macro_ssim": 0.809641017881245
+  },
+  "comparisons": {
+    "input": {
+      "EUVP-d": {
+        "n": 540,
+        "groups": 538,
+        "mean_delta_psnr": 1.5496786795274615,
+        "ci95": [
+          1.482662168862175,
+          1.6136027614332797
+        ],
+        "harmful_percent": 3.7037037037037033
+      },
+      "EUVP-s": {
+        "n": 34,
+        "groups": 34,
+        "mean_delta_psnr": 1.8142057069944233,
+        "ci95": [
+          1.3721647633791199,
+          2.237544274553617
+        ],
+        "harmful_percent": 8.823529411764707
+      },
+      "LSUI": {
+        "n": 358,
+        "groups": 318,
+        "mean_delta_psnr": 1.4089773753754429,
+        "ci95": [
+          1.3081469848220837,
+          1.5058191118371373
+        ],
+        "harmful_percent": 5.027932960893855
+      },
+      "UFO-120": {
+        "n": 12,
+        "groups": 12,
+        "mean_delta_psnr": 1.4674718272146476,
+        "ci95": [
+          1.0147936457176345,
+          1.9604474081372811
+        ],
+        "harmful_percent": 0.0
+      },
+      "UIEB": {
+        "n": 89,
+        "groups": 89,
+        "mean_delta_psnr": 0.8016053408935581,
+        "ci95": [
+          0.3163306043843849,
+          1.148912303773936
+        ],
+        "harmful_percent": 15.730337078651685
+      }
+    },
+    "legacy": {
+      "EUVP-d": {
+        "n": 540,
+        "groups": 538,
+        "mean_delta_psnr": -2.409247379976412,
+        "ci95": [
+          -2.6594346246819995,
+          -2.150568294753622
+        ],
+        "harmful_percent": 81.85185185185185
+      },
+      "EUVP-s": {
+        "n": 34,
+        "groups": 34,
+        "mean_delta_psnr": -2.0573527403522895,
+        "ci95": [
+          -4.034579747480697,
+          0.13841257219457584
+        ],
+        "harmful_percent": 76.47058823529412
+      },
+      "LSUI": {
+        "n": 358,
+        "groups": 318,
+        "mean_delta_psnr": -13.556344739680352,
+        "ci95": [
+          -14.466603347820257,
+          -12.61253616010809
+        ],
+        "harmful_percent": 98.32402234636871
+      },
+      "UFO-120": {
+        "n": 12,
+        "groups": 12,
+        "mean_delta_psnr": -4.090814295183918,
+        "ci95": [
+          -5.396648247338408,
+          -2.739491891713637
+        ],
+        "harmful_percent": 100.0
+      },
+      "UIEB": {
+        "n": 89,
+        "groups": 89,
+        "mean_delta_psnr": -2.2287564020699513,
+        "ci95": [
+          -3.1448477465501754,
+          -1.3096539418167574
+        ],
+        "harmful_percent": 69.66292134831461
+      }
+    }
+  },
+  "protocol": "pilot only; legacy uses LSUI-only training, V2 joint-domain training",
+  "terminal_raw_diagnostic": {
+    "domains": {
+      "EUVP-d": {
+        "psnr": 21.15652696041405,
+        "ssim": 0.8925705919663112,
+        "n": 540,
+        "groups": 538
+      },
+      "EUVP-s": {
+        "psnr": 22.656258333217153,
+        "ssim": 0.8026255649678847,
+        "n": 34,
+        "groups": 34
+      },
+      "LSUI": {
+        "psnr": 20.055270094486026,
+        "ssim": 0.8555514392906061,
+        "n": 358,
+        "groups": 318
+      },
+      "UFO-120": {
+        "psnr": 22.03252373546064,
+        "ssim": 0.8090555816888809,
+        "n": 12,
+        "groups": 12
+      },
+      "UIEB": {
+        "psnr": 18.65623804988903,
+        "ssim": 0.804281738032116,
+        "n": 89,
+        "groups": 89
+      }
+    },
+    "macro_psnr": 20.911363434693378,
+    "macro_ssim": 0.8328169831891599
+  },
+  "perceptual": {
+    "domains": {
+      "EUVP-d": {
+        "psnr": 17.36956776110621,
+        "ssim": 0.8502106887322886,
+        "n": 540,
+        "groups": 538,
+        "lpips": 0.3163616307631687
+      },
+      "EUVP-s": {
+        "psnr": 24.013596582650145,
+        "ssim": 0.8087555433020872,
+        "n": 34,
+        "groups": 34,
+        "lpips": 0.2637622058391571
+      },
+      "LSUI": {
+        "psnr": 17.51131735563768,
+        "ssim": 0.7950776075351171,
+        "n": 358,
+        "groups": 318,
+        "lpips": 0.3381713826063625
+      },
+      "UFO-120": {
+        "psnr": 22.422223440894815,
+        "ssim": 0.818253884712855,
+        "n": 12,
+        "groups": 12,
+        "lpips": 0.2627168719967206
+      },
+      "UIEB": {
+        "psnr": 17.8380079923837,
+        "ssim": 0.7759073651238774,
+        "n": 89,
+        "groups": 89,
+        "lpips": 0.22276003730975175
+      }
+    },
+    "macro_psnr": 19.83094262653451,
+    "macro_ssim": 0.809641017881245,
+    "lpips_variant": "lpips-vgg",
+    "metric_device": "cuda"
+  }
+}

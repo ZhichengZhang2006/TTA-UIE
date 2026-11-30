@@ -77,6 +77,24 @@ def main():
                   '- ����Ϊ�̶�256��256����RGB PSNR/SSIM��LPIPS/�޲ο�����/DUOδ���ʱ���ò��졣',
                   '- ������á���������Ƚ��ԡ�����Ԥ�����ӱ�Ծ����������ʵ�顣', '',
                   'ԭʼ�����������ͬĿ¼ test.csv/test.json/validation.jsonl/analysis.json���������嵥ժҪ�� run.json��'])
+    if (root / 'test_raw.json').exists():
+        raw = json.loads((root / 'test_raw.json').read_text())
+        lines.extend(['', '## ĩ����EMAȨ�����', '',
+                      f"�̶���300��ԭʼȨ�غ�ƽ��PSNR {raw['macro_psnr']:.4f} dB��SSIM {raw['macro_ssim']:.6f}��", '',
+                      '�˽��û�в���ԭ��EMA checkpointѡ��ֻ���ڹ۲��Ԥ���е�EMA�ͺ󣬲���test�����߼�ѡ�š�'])
+        lines.extend(['', '| ������ | ĩ��ԭʼȨ��PSNR | SSIM |', '|---|---:|---:|'])
+        for domain, value in raw['domains'].items():
+            lines.append(f"| {domain} | {value['psnr']:.4f} | {value['ssim']:.6f} |")
+        summary['terminal_raw_diagnostic'] = raw
+    if (root / 'test_lpips.json').exists():
+        perceptual = json.loads((root / 'test_lpips.json').read_text())
+        lines.extend(['', '## ��֪���벹��', '',
+                      f"LPIPS�汾��{perceptual['lpips_variant']}���豸{perceptual.get('metric_device','unspecified')}��RGB[0,1]���룬ԽСԽ�á�", '',
+                      '| ������ | LPIPS |', '|---|---:|'])
+        for domain, value in perceptual['domains'].items():
+            lines.append(f"| {domain} | {value['lpips']:.6f} |")
+        summary['perceptual'] = perceptual
+    root.joinpath('analysis.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(json.dumps(scores, indent=2))

@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--size', type=int, default=256)
     parser.add_argument('--device', default='cuda')
     parser.add_argument('--lpips', action='store_true')
+    parser.add_argument('--lpips-network', choices=['alex', 'vgg'], default='alex')
     parser.add_argument('--weights', choices=['auto', 'model', 'ema'], default='auto')
     args = parser.parse_args()
     device = torch.device(args.device)
@@ -45,9 +46,19 @@ def main():
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
         metrics = {}
         if args.lpips:
+            import os
+            os.environ.setdefault('TORCH_HOME', '/home/user/.cache/torch')
             import pyiqa
-            metrics['lpips'] = pyiqa.create_metric('lpips', device=device)
+            variant = 'lpips-vgg' if args.lpips_network == 'vgg' else 'lpips'
+            metrics['lpips'] = pyiqa.create_metric(variant, device=device)
+            with torch.inference_mode():
+                probe = torch.zeros(1, 3, 64, 64, device=device)
+                if abs(float(metrics['lpips'](probe, probe).mean())) > 1e-6:
+                    raise AssertionError('LPIPS identity check failed')
         scores = evaluate(model, loader, device, args.output, metrics)
+        if args.lpips:
+            scores['lpips_variant'] = variant
+            scores['metric_device'] = str(device)
         Path(args.output).with_suffix('.json').write_text(json.dumps(scores, indent=2), encoding='utf-8')
         print(json.dumps(scores, indent=2))
 

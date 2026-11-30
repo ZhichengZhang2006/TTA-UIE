@@ -8,4 +8,4 @@ Scope: five-domain paired joint training, seed2026 first, 240k updates and subse
 
 Evidence required: heldout PSNR/SSIM/LPIPS, complete run metadata, resource cost and failures, mechanism controls after main models, new seeds after recipe selection, separate downstream DUO protocol. Publication novelty is unproven.
 
-Status: implementation and real-data sanity underway; main training incomplete. Dataset inventory and runnable metrics limitations are recorded in docs/PR_UIE_V2_execution.md.
+Status: complete three-component B model implemented; user selected a short300-update trial. Training, five-domain heldout PSNR/SSIM/LPIPS-VGG and export completed. This pilot did not exceed the legacy system macroPSNR. Full240k training, extra sizes/seeds, NR/SQUID/DUO and ablations remain unexecuted. See docs/PR_UIE_V2_execution.md for scope, limitations and original long-run stop history.
